@@ -62,6 +62,24 @@ When the virtual environment is active, `(setup)` should appear at the beginning
 ```bash
 pip install -r requirements.txt
 ```
+### Configure the Django Secret Key
+
+NorthStar requires a local secret key for Django's security-related operations.
+
+Copy `.env.example` to a new file named `.env` in the repository root, alongside `manage.py`.
+
+Generate a unique secret key by running:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Open `.env` and replace the placeholder with the generated key.
+
+Save the file before running Django commands.
+
+**Do not commit `.env` or share the generated secret key.**
+
 
 7. Verify the installed Django version.
 
